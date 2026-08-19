@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import NextImage from "next/image";
 import { useState } from "react";
 import { Download, GripVertical, RotateCw, Trash2 } from "lucide-react";
 import { jsPDF } from "jspdf";
@@ -46,7 +46,7 @@ export function ImageToPdfClient() {
 
     for (let index = 0; index < images.length; index += 1) {
       const image = images[index];
-      const img = new Image();
+      const img = new window.Image();
       img.src = image.previewUrl;
       await new Promise<void>((resolve, reject) => {
         img.onload = () => resolve();
@@ -86,7 +86,7 @@ export function ImageToPdfClient() {
               {images.map((image, index) => (
                 <div key={image.id} className="flex items-center gap-3 rounded-xl border border-slate-200 p-2">
                   <div className="flex cursor-grab items-center justify-center rounded-xl bg-slate-100 p-2 text-slate-500"><GripVertical className="h-4 w-4" /></div>
-                  <Image src={image.previewUrl} alt={image.file.name} width={56} height={56} unoptimized className="h-14 w-14 rounded-lg object-cover" />
+                  <NextImage src={image.previewUrl} alt={image.file.name} width={56} height={56} unoptimized className="h-14 w-14 rounded-lg object-cover" />
                   <div className="min-w-0 flex-1">
                     <div className="truncate text-sm font-medium text-slate-900">{index + 1}. {image.file.name}</div>
                   </div>

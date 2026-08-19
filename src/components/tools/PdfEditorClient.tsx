@@ -90,7 +90,7 @@ export function PdfEditorClient() {
       }
 
       const savedBytes = await outputPdf.save();
-      const blob = new Blob([savedBytes], { type: "application/pdf" });
+      const blob = new Blob([new Uint8Array(savedBytes)], { type: "application/pdf" });
       const url = URL.createObjectURL(blob);
       setOutputUrl(url);
     } catch (err) {
